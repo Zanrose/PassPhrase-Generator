@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.jackbeers.passphrase-generator</string>
+	<key>connections</key>
+	<dict>
+		<!-- Script Filter → Copy to Clipboard (↩) -->
+		<key>D3B4C1A2-E5F6-4789-AABC-1234567890AB</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1B2C3D4-E5F6-7890-BCDE-FFEEDDCCBB01</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<!-- Script Filter → Paste to Frontmost App (⌘↩) -->
+			<dict>
+				<key>destinationuid</key>
+				<string>B2C3D4E5-F6A7-8901-CDEF-FFEEDDCCBB02</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string>Paste to frontmost app</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string></string>
+	<key>description</key>
+	<string>Generate memorable, secure passphrases (XKCD-style)</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>PassPhrase Generator</string>
+	<key>objects</key>
+	<array>
+		<!-- ── Script Filter (keyword trigger) ── -->
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Generating passphrases…</string>
+				<key>script</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string>passphrase</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Generate a secure, memorable passphrase</string>
+				<key>title</key>
+				<string>PassPhrase Generator</string>
+				<key>type</key>
+				<integer>8</integer>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>D3B4C1A2-E5F6-4789-AABC-1234567890AB</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<!-- ── Copy to Clipboard (↩) ── -->
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<false/>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+				<key>ignoredynamicplaceholders</key>
+				<false/>
+				<key>transient</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>A1B2C3D4-E5F6-7890-BCDE-FFEEDDCCBB01</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<!-- ── Paste to Frontmost App (⌘↩) ── -->
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<true/>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+				<key>ignoredynamicplaceholders</key>
+				<false/>
+				<key>transient</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>B2C3D4E5-F6A7-8901-CDEF-FFEEDDCCBB02</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## PassPhrase Generator
+
+Type your keyword (default: **pp**) in Alfred to generate 9 secure, memorable passphrases.
+
+- **↩** — Copy the selected passphrase to clipboard
+- **⌘↩** — Paste directly into the frontmost app
+- **Type a number** after the keyword (e.g. `pp 6`) to override the word count for that session
+
+### Settings
+Configure defaults in the workflow's [User Configuration] panel:
+
+| Setting | Default | Description |
+|---|---|---|
+| Keyword | `pp` | Alfred keyword to trigger the generator |
+| Minimum Words | 4 | Fewest words in each passphrase |
+| Minimum Length | 20 | Fewest total characters (adds words until met) |
+| Separator | `-` | Character placed between words |
+| Capitalise first letter | ✅ | Title-cases each word |
+| Include a number | ☐ | Appends a 2-digit number |
+
+Words are drawn from the macOS system dictionary (`/usr/share/dict/words`), filtered to clean 4–8 letter lowercase words.</string>
+	<key>uidata</key>
+	<dict>
+		<key>D3B4C1A2-E5F6-4789-AABC-1234567890AB</key>
+		<dict>
+			<key>xpos</key>
+			<real>55</real>
+			<key>ypos</key>
+			<real>55</real>
+		</dict>
+		<key>A1B2C3D4-E5F6-7890-BCDE-FFEEDDCCBB01</key>
+		<dict>
+			<key>xpos</key>
+			<real>355</real>
+			<key>ypos</key>
+			<real>20</real>
+		</dict>
+		<key>B2C3D4E5-F6A7-8901-CDEF-FFEEDDCCBB02</key>
+		<dict>
+			<key>xpos</key>
+			<real>355</real>
+			<key>ypos</key>
+			<real>130</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>pp</string>
+				<key>placeholder</key>
+				<string>e.g. pp</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Alfred keyword that triggers the passphrase generator</string>
+			<key>label</key>
+			<string>Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>defaultvalue</key>
+				<integer>4</integer>
+				<key>markercount</key>
+				<integer>9</integer>
+				<key>maxvalue</key>
+				<integer>10</integer>
+				<key>minvalue</key>
+				<integer>2</integer>
+				<key>onlystoponmarkers</key>
+				<true/>
+				<key>showmarkers</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Passphrases will always contain at least this many words</string>
+			<key>label</key>
+			<string>Minimum Words</string>
+			<key>type</key>
+			<string>slider</string>
+			<key>variable</key>
+			<string>min_words</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>20</string>
+				<key>placeholder</key>
+				<string>e.g. 20</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Words will be added until the passphrase is at least this long</string>
+			<key>label</key>
+			<string>Minimum Length (characters)</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>min_length</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>-</string>
+				<key>placeholder</key>
+				<string>e.g. - or . or _</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<false/>
+			</dict>
+			<key>description</key>
+			<string>Character placed between each word (leave blank for no separator)</string>
+			<key>label</key>
+			<string>Separator</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>separator</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<true/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Capitalise first letter of each word</string>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>Capitalisation</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>capitalize</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<false/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Include a number (appended after the last word)</string>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>Number</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>include_number</string>
+		</dict>
+	</array>
+	<key>variables</key>
+	<dict>
+		<key>capitalize</key>
+		<string>1</string>
+		<key>include_number</key>
+		<string>0</string>
+		<key>keyword</key>
+		<string>pp</string>
+		<key>min_length</key>
+		<string>20</string>
+		<key>min_words</key>
+		<string>4</string>
+		<key>separator</key>
+		<string>-</string>
+	</dict>
+	<key>version</key>
+	<string>1.0</string>
+	<key>webaddress</key>
+	<string>https://www.correcthorsebatterystaple.net</string>
+</dict>
+</plist>

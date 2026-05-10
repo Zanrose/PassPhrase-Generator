@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Alfred runtime files (not part of the workflow source)
+prefs.plist
